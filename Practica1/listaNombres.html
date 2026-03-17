@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <label for="nombres">Nombres:</label>
+    <input type="text" id="nombres" name="nombres">
+    <button onclick="agregarNombre()">Agregar</button> <br>
+    <label for="nombreabuscar">Buscar nombre:</label>
+    <input type="text" id="nombreabuscar" name="nombreabuscar">
+    <button onclick="buscarNombre()">Buscar</button>
+
+   <ul id="lista-nombres"></ul>
+
+    <script>
+        let nombres = [];
+
+        function agregarNombre() {
+            const input = document.getElementById('nombres');
+            const nombre = input.value.trim();
+
+            if (nombre) {
+                nombres.push(nombre);
+                actualizarLista();
+                input.value = '';
+            }
+        }
+
+        function mostrarResultados(resultados) {
+            const lista = document.getElementById('lista-nombres');
+            let html = '<ul>';
+
+            resultados.forEach((nombre, indice) => {
+                html += `<li>${nombre} <button onclick="editarNombre(${indice})">Editar</button> <button onclick="eliminarNombre(${indice})">Eliminar</button></li>`;
+            });
+            html += '</ul>';
+            lista.innerHTML = html;
+        }
+
+        function buscarNombre()
+        {
+            const input = document.getElementById('nombreabuscar');
+            const nombreBuscado = input.value.trim().toLowerCase();
+            const resultados = nombres.filter(nombre => nombre.toLowerCase().includes(nombreBuscado));
+            mostrarResultados(resultados);
+        }
+        function actualizarLista() {
+            const lista = document.getElementById('lista-nombres');
+            let html = '<ul>';
+
+            nombres.forEach((nombre, indice) => {
+                html += `<li>${nombre} <button onclick="editarNombre(${indice})">Editar</button> <button onclick="eliminarNombre(${indice})">Eliminar</button></li>`;
+            });
+            html += '</ul>';
+            lista.innerHTML = html;
+        }
+
+        function eliminarNombre(indice) {
+            nombres.splice(indice, 1);
+            actualizarLista();
+        }
+
+        function editarNombre(indice) {
+            const nuevoNombre = prompt("Ingrese el nuevo nombre:", nombres[indice]);
+            if (nuevoNombre) {
+                nombres[indice] = nuevoNombre;
+                actualizarLista();
+            }
+        }
+
+    </script>
+
+</body>
+</html>

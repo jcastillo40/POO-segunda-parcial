@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let coche = {
+            marca: "Toyota",
+            modelo: "Corolla",
+            color: "Blanco",
+            año: 2020,
+        }
+        console.log(coche);
+
+        coche.color = "Rojo";
+        coche.puertas = 2;
+        console.log(coche);
+
+        for(key in coche) {
+            console.log(key);
+            console.log(coche[key]);
+        }
+
+        let estudiantes = [{
+            nombre: "jaime",
+            edad: 18,
+            curso: "Software"
+        },
+        {
+            nombre: "luis",
+            edad: 18,
+            curso: "software"
+        }]
+        for (let i = 0; i < estudiantes.length; i++) {
+            console.log(estudiantes[1]);
+        }
+        
+    </script>
+</body>
+</html>

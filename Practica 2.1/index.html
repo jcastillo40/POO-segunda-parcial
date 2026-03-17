@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Contactos</title>
+</head>
+<body>
+    <h1>Mi Agenda de Contactos</h1>
+    
+    <form id="contacto-form">
+        <input type="hidden" id="edit-index">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="text" id="direccion" placeholder="Dirección" required>
+        <input type="tel" id="telefono" placeholder="Teléfono" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <input type="url" id="urlFoto" placeholder="URL de la Fotografía" required>
+        <button type="submit" id="btn-guardar">Guardar Contacto</button>
+        <button id="btn-limpiar">Limpiar Toda la Agenda</button>
+    </form>
+
+    <hr>
+
+    <div class="busqueda-container">
+        <input type="text" id="buscar" placeholder="Buscar por nombre, teléfono o correo...">
+    </div>
+
+    <div id="lista-contactos" class="grid-contactos"></div>
+
+    <script src="ActividadPOO.js"></script>
+</body>
+</html>

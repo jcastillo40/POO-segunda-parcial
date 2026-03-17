@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        let jsonString = '{"nombre":"Ana", "edad":30, "ciudad":"Barcelona"}';
+        let objeto = JSON.parse(jsonString);
+        console.log(objeto.nombre); // Salida: Ana
+        let jsonStringify = jsonStringify(objeto);
+        console.log(jsonStringify);
+
+        localStorage.getItem("persona", jsonStringify);
+        const persona = JSON.parse(personaJSON)
+    </script>
+
+</body>
+</html>

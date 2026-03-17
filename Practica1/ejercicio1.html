@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script> //Actividad 1 10/03/2026
+        let nombres = ["Jaime", "Luis", "Roman"]
+        document.writeln(nombres, "<br>");
+
+        nombres.pop();
+        document.writeln(nombres, "<br>");
+
+        nombres.push("Daniel");
+        document.writeln(nombres, "<br>");
+
+        document.writeln("<br>");
+    </script>
+
+    <script>
+        let productos = ["Leche", "Huevo", "Pan", "Carne"]
+        document.writeln(productos, "<br>");
+
+        let filtro = productos.filter(productos => productos.length > 3);
+        document.writeln(filtro, "<br>");
+
+        let encontrar = productos.find(productos => productos.includes("Leche"));
+        document.writeln(encontrar, "<br>");
+        let noEncontrar = productos.find(productos => productos.includes("Jamón"));
+        document.writeln(noEncontrar, "<br>");
+
+        let buscar = productos.indexOf("Pan");
+        document.writeln(buscar, "<br>");
+        let noBuscar = productos.indexOf("Jamón");
+        document.writeln(noBuscar, "<br>");
+    
+        document.writeln("<br>");
+    </script>
+
+    <script>
+        let calificaciones = [10, 9, 8, 6];
+        document.writeln(calificaciones, "<br>");
+
+        let suma = calificaciones.reduce((acomulador, calificaciones) => acomulador + calificaciones, 0);
+        document.writeln(suma, "<br>");
+
+        let promedio = suma/calificaciones.length;
+        document.writeln(promedio, "<br>");
+
+        calificaciones.forEach(calificaciones => {
+            if (calificaciones > promedio) {
+                document.writeln(calificaciones)
+            }
+        })
+    </script>
+</body>
+</html>
