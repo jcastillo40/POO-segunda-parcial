@@ -21,7 +21,14 @@
     <hr>
 
     <div class="busqueda-container">
-        <input type="text" id="buscar" placeholder="Buscar por nombre, teléfono o correo...">
+        <input type="text" id="buscar" placeholder="Buscar...">
+        <select id="campo-busqueda">
+            <option value="nombre">Nombre</option>
+            <option value="telefono">Teléfono</option>
+            <option value="correo">Correo</option>
+            <option value="direccion">Dirección</option>
+        </select>
+        <button id="btn-campo-busqueda" type="button">Elegir campo</button>
     </div>
 
     <div id="lista-contactos" class="grid-contactos"></div>

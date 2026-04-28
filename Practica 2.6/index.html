@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas Interactiva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #taskInput {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #addTaskBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #addTaskBtn:hover {
+            background-color: #218838;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #fff;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        li.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .taskText {
+            flex-grow: 1;
+        }
+        .completeBtn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-right: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .completeBtn:hover {
+            background-color: #0056b3;
+        }
+        .deleteBtn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .deleteBtn:hover {
+            background-color: #c82333;
+        }
+        #pendingCounter {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+    <div id="pendingCounter">Tareas pendientes: 0</div>
+    <div>
+        <input type="text" id="taskInput" placeholder="Ingresa una tarea">
+        <button id="addTaskBtn">Agregar Tarea</button>
+    </div>
+    <ul id="taskList"></ul>
+
+    <script>
+        // Capturar elementos del DOM
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        const pendingCounter = document.getElementById('pendingCounter');
+
+        // Función para actualizar contador
+        function updateCounter() {
+            const pendingTasks = taskList.querySelectorAll('li:not(.completed)').length;
+            pendingCounter.textContent = `Tareas pendientes: ${pendingTasks}`;
+        }
+
+        // Función para guardar tareas en localStorage
+        function saveTasks() {
+            const tasks = [];
+            const lis = taskList.querySelectorAll('li');
+            lis.forEach(li => {
+                tasks.push({
+                    text: li.querySelector('.taskText').textContent,
+                    completed: li.classList.contains('completed')
+                });
+            });
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Función para cargar tareas desde localStorage
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                
+                const taskText = document.createElement('span');
+                taskText.className = 'taskText';
+                taskText.textContent = task.text;
+                li.appendChild(taskText);
+                
+                if (task.completed) {
+                    li.classList.add('completed');
+                }
+
+                // Crear botón para tachar
+                const completeBtn = document.createElement('button');
+                completeBtn.textContent = 'Tachar';
+                completeBtn.className = 'completeBtn';
+                completeBtn.addEventListener('click', function() {
+                    li.classList.toggle('completed');
+                    updateCounter();
+                    saveTasks();
+                });
+
+                // Crear botón de eliminar
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Eliminar';
+                deleteBtn.className = 'deleteBtn';
+                deleteBtn.addEventListener('click', function() {
+                    taskList.removeChild(li);
+                    updateCounter();
+                    saveTasks();
+                });
+
+                // Agregar botones al li
+                li.appendChild(completeBtn);
+                li.appendChild(deleteBtn);
+
+                // Agregar li a la lista
+                taskList.appendChild(li);
+            });
+            updateCounter();
+        }
+
+        // Función para agregar tarea
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (taskText === '') {
+                alert('Por favor, ingresa una tarea.');
+                return;
+            }
+
+            // Crear nuevo elemento li
+            const li = document.createElement('li');
+            
+            const text = document.createElement('span');
+            text.className = 'taskText';
+            text.textContent = taskText;
+            li.appendChild(text);
+
+            // Crear botón para tachar
+            const completeBtn = document.createElement('button');
+            completeBtn.textContent = 'Tachar';
+            completeBtn.className = 'completeBtn';
+            completeBtn.addEventListener('click', function() {
+                li.classList.toggle('completed');
+                updateCounter();
+                saveTasks();
+            });
+
+            // Crear botón de eliminar
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Eliminar';
+            deleteBtn.className = 'deleteBtn';
+            deleteBtn.addEventListener('click', function() {
+                taskList.removeChild(li);
+                updateCounter();
+                saveTasks();
+            });
+
+            // Agregar botones al li
+            li.appendChild(completeBtn);
+            li.appendChild(deleteBtn);
+
+            // Agregar li a la lista
+            taskList.appendChild(li);
+
+            // Limpiar input
+            taskInput.value = '';
+
+            // Actualizar contador y guardar
+            updateCounter();
+            saveTasks();
+        }
+
+        // Asignar evento al botón
+        addTaskBtn.addEventListener('click', addTask);
+
+        // Permitir agregar con Enter
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // Cargar tareas al iniciar
+        loadTasks();
+    </script>
+</body>
+</html>

@@ -5,6 +5,8 @@ let agenda = JSON.parse(localStorage.getItem("agenda")) || [];
 const form = document.getElementById('contacto-form');
 const listaDiv = document.getElementById('lista-contactos');
 const inputBuscar = document.getElementById('buscar');
+const campoBusqueda = document.getElementById('campo-busqueda');
+const btnCampoBusqueda = document.getElementById('btn-campo-busqueda');
 
 // 2. Función para guardar o editar un contacto
 form.addEventListener('submit', (e) => {
@@ -109,3 +111,18 @@ btnLimpiar.addEventListener('click', () => {
 
 // Carga inicial
 renderizarAgenda();
+
+// Función para actualizar la lista filtrada
+function actualizarListaFiltrada() {
+    const texto = inputBuscar.value.trim().toLowerCase();
+    const campo = campoBusqueda.value;
+    const listaFiltrada = agenda.filter(contacto => {
+        if (!texto) return true;
+        return (contacto[campo] || '').toLowerCase().includes(texto);
+    });
+    renderizarContactos(listaFiltrada);
+}
+
+btnCampoBusqueda.addEventListener('click', () => {
+    alert('Buscar por: ' + campoBusqueda.value);
+});

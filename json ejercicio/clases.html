@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        // Definir la clase Coche
+        class Coche {
+            constructor (marca, modelo, año) {
+                this.marca = marca;
+                this.modelo = modelo;
+                this.año = año;
+            }
+        }
+        // Crear una instancia de la clase Coche, modificar su modelo, agregar un nuevo atributo color y luego eliminarlo
+        const coche1 = new Coche("Toyota", "Corolla", 1990)
+        console.log(coche1);
+
+        coche1.modelo = "Yaris"
+        console.log(coche1);
+
+        coche1.color = "Blanco"
+        console.log(coche1);
+
+        // Eliminar la propiedad color
+        delete coche1.color
+        console.log(coche1);
+
+
+
+        // Crear clase Persona
+        class Persona {
+            constructor (nombre, edad) {
+                this.nombre = nombre;
+                this.edad = edad;
+            }
+            saludar() {
+                console.log(`Hola, mi nombre es ${this.nombre} y tengo ${this.edad} años.`);
+            }
+        }
+        // Crear una instancia de la clase Persona y llamar al método saludar
+        const persona1 = new Persona("Ximena", 18);
+        persona1.saludar();
+        console.log(persona1);
+
+        const persona2 = new Persona("Jaime", 18);
+        persona2.saludar();
+        console.log(persona2);
+
+        persona2.sexo = "Hombre";
+        console.log(persona2);
+
+        persona1.pelo = "Chino";
+        console.log(persona1);
+
+        persona1.saludar();
+        persona2.saludar();
+
+
+
+        class ChivaHermano {
+            constructor(nombre, edad, dinero) {
+                this.nombre = nombre;
+                this.edad = edad;
+                this.dinero =dinero;
+            }
+            saludar() {
+                console.log(`Hola, me llamo ${this.nombre}, tengo ${this.edad} años y tengo ${this.dinero} millones de dólares Y SOY CHIVISTA DE CORAZÓN`)
+            }
+        }
+        const exitoso1 = new ChivaHermano("Jaime", 18, 6);
+        const exitoso2 = new ChivaHermano("Román", 19, 4);
+        const exitoso3 = new ChivaHermano("Christian", 20, 5);
+
+        exitoso1.saludar();
+        exitoso2.saludar();
+        exitoso3.saludar();
+
+
+
+        class Producto {
+            constructor(id, nombre, cantidad, precio) {
+                this.id = id;
+                this.nombre = nombre;
+                this.cantidad = cantidad;
+                this.precio = precio;
+            }
+            getPrecioTotal() {
+                return this.cantidad * this.precio;
+            }
+            set cantidad(cantidad) {
+                if (cantidad < 0) {
+                    console.error("La cantidad no puede ser negativa.");
+                } else {
+                    this._cantidad = cantidad;
+                }
+            }
+            get cantidad() {
+                return this._cantidad;
+            }
+            set precio(precio) {
+                if (precio < 0) {
+                    console.error("El precio no puede ser negativo.");
+                } else {
+                    this._precio = precio;
+                }
+            }
+            get precio() {
+                return this._precio;
+            }
+
+
+        }
+
+        const producto1 = new Producto(1, "Laptop", 10, 999.99);
+        const producto2 = new Producto(2, "Smartphone", 20, 499.99);
+        console.log(producto1);
+        console.log(producto2);
+
+        document.write(`El precio total del producto 1 es: $${producto1.getPrecioTotal()}<br>`);
+        document.write(`El precio total del producto 2 es: $${producto2.getPrecioTotal()}<br>`);
+        producto1.cantidad = -5; // Intento de establecer una cantidad negativa
+        console.log(producto1.cantidad); // Verificar que la cantidad no se ha actualizado
+        producto1.cantidad = 15; // Establecer una cantidad válida
+        console.log(producto1.cantidad); // Verificar que la cantidad se ha actualizado correctamente
+        document.write(`El nuevo precio total del producto 1 es: $${producto1.getPrecioTotal()}<br>`);
+        document.write(`El precio total del producto 2 sigue siendo: $${producto2.getPrecioTotal()}<br>`);
+    </script>
+
+</body>
+</html>

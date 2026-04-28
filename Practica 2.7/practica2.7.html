@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manejo de formularios en JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 400px; margin: auto; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 10px; padding: 10px; }
+        .error { color: red; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h2>Formulario de Registro</h2>
+    <form id="registroForm">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" required>
+        
+        <label for="correo">Correo:</label>
+        <input type="email" id="correo" required>
+        <div id="errorCorreo" class="error"></div>
+        
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" required>
+        <div id="errorContrasena" class="error"></div>
+        
+        <label for="pais">País:</label>
+        <select id="pais" required>
+            <option value="">Selecciona un país</option>
+            <option value="mx">México</option>
+            <option value="us">Estados Unidos</option>
+            <option value="es">España</option>
+        </select>
+        
+        <button type="submit">Registrar</button>
+        <button type="button" onclick="limpiarCampos()">Limpiar</button>
+    </form>
+
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            validarFormulario();
+        });
+
+        function validarFormulario() {
+            const correo = document.getElementById('correo').value;
+            const contrasena = document.getElementById('contrasena').value;
+            let valido = true;
+
+            // Validar correo
+            const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regexCorreo.test(correo)) {
+                document.getElementById('errorCorreo').textContent = 'Formato de correo inválido.';
+                valido = false;
+            } else {
+                document.getElementById('errorCorreo').textContent = '';
+            }
+
+            // Validar contraseña
+            if (contrasena.length < 8) {
+                document.getElementById('errorContrasena').textContent = 'La contraseña debe tener al menos 8 caracteres.';
+                valido = false;
+            } else {
+                document.getElementById('errorContrasena').textContent = '';
+            }
+
+            if (valido) {
+                alert('Registro exitoso');
+            }
+        }
+
+        function limpiarCampos() {
+            document.getElementById('registroForm').reset();
+            document.getElementById('errorCorreo').textContent = '';
+            document.getElementById('errorContrasena').textContent = '';
+        }
+    </script>
+</body>
+</html>
